@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkpoint — Form Design &amp; Validation | Formwright</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <div class="brand">
+          <span class="dot"></span>Formwright / Validation Systems
+        </div>
+        <div class="navlinks" id="navLinks">
+          <a href="#goal">Goal</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#checkpoint">Form</a>
+          <a href="#accessibility">Accessibility</a>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Project 04 · Form Design &amp; Validation</span>
+        <h1>Engineering the <em>architecture of trust</em></h1>
+        <p class="lede">
+          A form is not a collection of input boxes — it's your application's
+          first line of defense. This checkpoint validates every submission
+          through the Input → Process → Output pipeline: semantic structure,
+          JavaScript inspection, and accessible communication.
+        </p>
+        <div class="meta-row">
+          <div>
+            <span class="k">Phase</span><span class="v">01 · 02 · 03</span>
+          </div>
+          <div>
+            <span class="k">Track</span><span class="v">Validation</span>
+          </div>
+          <div>
+            <span class="k">Status</span
+            ><span class="v" style="color: var(--coral)">Awaiting Input</span>
+          </div>
+          <div><span class="k">Batch</span><span class="v">2026</span></div>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#checkpoint"
+            >Open the checkpoint →</a
+          >
+          <a class="btn btn-ghost" href="#pipeline">See the pipeline</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="goal">
+      <div class="wrap">
+        <div class="sec-label">01 — The Brief</div>
+        <h2 class="sec-title">
+          Create a form and validate user inputs using JavaScript.
+        </h2>
+        <p class="sec-body">
+          This isn't about "simple inputs" — it's about data integrity and user
+          experience. The task proves you can secure user input, guide people
+          through complex interactions, and manage state and validation logic
+          through pure programmatic architecture.
+        </p>
+
+        <div class="goal-grid">
+          <div class="goal-card input">
+            <div class="icon">01</div>
+            <h3>The Structure</h3>
+            <p>
+              Semantic HTML — the facility where data is collected. Proper
+              &lt;form&gt;, &lt;label&gt;, and &lt;input&gt; tags, never
+              haphazard &lt;div&gt;s.
+            </p>
+          </div>
+          <div class="goal-card process">
+            <div class="icon">02</div>
+            <h3>The Gatekeeper</h3>
+            <p>
+              JavaScript and regex logic gates that inspect every payload and
+              prevent system chaos before it reaches the backend.
+            </p>
+          </div>
+          <div class="goal-card output">
+            <div class="icon">03</div>
+            <h3>The Communicator</h3>
+            <p>
+              Dynamic UI and ARIA systems that guide the user, block invalid
+              payloads, and confirm success clearly.
+            </p>
+          </div>
+        </div>
+
+        <div class="req-list">
+          <div class="req-item">
+            <span class="num">01</span>
+            <div>
+              <h4>Input fields — name, email, password, confirm password</h4>
+              <p>
+                Collected inside a single semantic &lt;form&gt; with proper
+                labels tied to every field.
+              </p>
+            </div>
+          </div>
+          <div class="req-item">
+            <span class="num">02</span>
+            <div>
+              <h4>Error and success messages</h4>
+              <p>
+                Actionable, specific text — never just a red border. Every
+                rejection tells the user exactly what to fix.
+              </p>
+            </div>
+          </div>
+          <div class="req-item">
+            <span class="num">03</span>
+            <div>
+              <h4>Basic validation logic</h4>
+              <p>
+                Required fields, email syntax, and a regex-driven
+                strong-password policy enforced before submission.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="alt">
+      <div class="wrap">
+        <div class="sec-label">02 — How It Works</div>
+        <h2 class="sec-title">The Input → Process → Output pipeline</h2>
+        <p class="sec-body">
+          Phase 1 builds the semantic skeleton. Phase 2 intercepts the browser's
+          default submit-and-refresh behavior with
+          <code
+            style="
+              background: #161516;
+              color: #7ee6d0;
+              padding: 2px 7px;
+              border-radius: 5px;
+              font-size: 13px;
+            "
+            >event.preventDefault()</code
+          >
+          so no user progress is wiped. Phase 3 runs the payload through regex
+          logic gates, then communicates the result back to the user through
+          accessible, dynamic UI.
+        </p>
+
+        <div class="aria-grid">
+          <div class="aria-card">
+            <code
+              >/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&amp;*-]).{8,}$/</code
+            >
+            <p>
+              <b>Strict Password Policy —</b> five lookahead scanners check
+              uppercase, lowercase, digit, special character, and an 8-character
+              minimum. If a single scanner fails, the entire regex evaluates to
+              false.
+            </p>
+          </div>
+          <div class="aria-card">
+            <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>
+            <p>
+              <b>Email Syntax Check —</b> confirms the address looks right —
+              text, an @ symbol, a domain dot. Only a server-side query can
+              verify the inbox actually exists, so this stays a reasonable
+              ruler, not an over-engineered gate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkpoint">
+      <div class="wrap">
+        <div class="sec-label">03 — Try It Live</div>
+        <h2 class="sec-title">The checkpoint</h2>
+        <p class="sec-body">
+          A fully working implementation — fill it in to see the scanners, the
+          ARIA tether, and the accepted/rejected payload states in action.
+        </p>
+
+        <div class="form-wrap">
+          <div class="panel" aria-labelledby="form-heading">
+            <div class="panel-label">
+              <span>Input · Data Ingress</span><span>&lt;form&gt;</span>
+            </div>
+            <h3 id="form-heading" class="sr-only">
+              Registration checkpoint form
+            </h3>
+
+            <div
+              id="banner"
+              class="status-banner"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <form id="checkpointForm" novalidate>
+              <div class="field">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="e.g. Ayesha Khan"
+                  aria-describedby="name-error"
+                  autocomplete="name"
+                />
+                <span class="err-msg" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="email"
+                  >Email Address <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="email"
+                  name="email"
+                  placeholder="you@domain.com"
+                  aria-describedby="email-error"
+                  autocomplete="email"
+                />
+                <span class="err-msg" id="email-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="password"
+                  >Password <span class="req">*</span></label
+                >
+                <div class="field-pw">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    aria-describedby="password-error password-hint"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="pw-toggle"
+                    id="toggle-password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      id="icon-password"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="hint" id="password-hint"
+                  >Must satisfy every scanner in the panel on the right.</span
+                >
+                <span class="err-msg" id="password-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="confirm"
+                  >Confirm Password <span class="req">*</span></label
+                >
+                <div class="field-pw">
+                  <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="Re-enter password"
+                    aria-describedby="confirm-error"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="pw-toggle"
+                    id="toggle-confirm"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      id="icon-confirm"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="err-msg" id="confirm-error" role="alert"></span>
+              </div>
+
+              <button type="submit" id="submitBtn">Submit Payload →</button>
+            </form>
+          </div>
+
+          <div class="panel" aria-labelledby="scanner-heading">
+            <div class="panel-label">
+              <span>Process · Pattern Matching</span><span>regex.test()</span>
+            </div>
+            <h3 id="scanner-heading" class="scanner-title">
+              Password Policy Scanner
+            </h3>
+            <p class="scanner-sub">
+              Each gate turns green the instant your input satisfies it. All
+              five must pass before the payload is approved.
+            </p>
+
+            <div class="rule" id="rule-len">
+              <span class="led" aria-hidden="true"></span> Length Gate — 8
+              characters or more
+            </div>
+            <div class="rule" id="rule-upper">
+              <span class="led" aria-hidden="true"></span> Uppercase Scanner —
+              A–Z
+            </div>
+            <div class="rule" id="rule-lower">
+              <span class="led" aria-hidden="true"></span> Lowercase Scanner —
+              a–z
+            </div>
+            <div class="rule" id="rule-digit">
+              <span class="led" aria-hidden="true"></span> Digit Scanner — 0–9
+            </div>
+            <div class="rule" id="rule-special">
+              <span class="led" aria-hidden="true"></span> Special Character —
+              #?!@$%^&amp;*-
+            </div>
+
+            <div class="arch-note">
+              <b>Why it matters:</b> if a single scanner fails, the entire regex
+              evaluates to false and the payload is rejected — same as a
+              checkpoint that rejects an ID missing one required stamp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility" class="alt">
+      <div class="wrap">
+        <div class="sec-label">04 — The Accessibility Tether</div>
+        <h2 class="sec-title">
+          Screen readers can't see red text — so we wire it directly to the
+          field.
+        </h2>
+        <p class="sec-body">
+          Custom JavaScript error messages exist as standalone DOM elements. A
+          screen reader user can't naturally "see" the connection between an
+          input field and the error below it. We engineer a digital tether using
+          ARIA attributes, and announce updates politely — only on blur or
+          submit, never on every keystroke.
+        </p>
+
+        <div class="aria-grid">
+          <div class="aria-card">
+            <code>aria-invalid="true"</code>
+            <p>
+              Instantly alerts assistive technology that the current input
+              violates a constraint, the moment validation runs.
+            </p>
+          </div>
+          <div class="aria-card">
+            <code>aria-describedby="email-error"</code>
+            <p>
+              Physically links the input field to the ID of its error message,
+              so the precise reason is read aloud the moment the field gains
+              focus.
+            </p>
+          </div>
+          <div class="aria-card">
+            <code>aria-live="polite"</code>
+            <p>
+              The status banner waits until you pause, leave the field, or
+              submit before announcing — critical feedback delivered exactly
+              when it's useful.
+            </p>
+          </div>
+          <div class="aria-card">
+            <code>role="alert"</code>
+            <p>
+              Marks each inline error as an assertive but scoped message, read
+              immediately by screen readers without derailing the whole page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Formwright — Validation Systems</span>
+        <span>Structure → Shield → Scan → Communicate</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
